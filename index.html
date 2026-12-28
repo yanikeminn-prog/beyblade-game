@@ -10,11 +10,13 @@
 </head>
 <body>
     <div id="applet"></div>
-    <script src="https://cjrtnc.leaningtech.com/5.1/loader.js"></script>
-    <script type="module">
-        await cheerpjInit({ version: 17 });
-        cheerpjCreateDisplay(900, 700, document.getElementById('applet'));
-        await cheerpjRunJar("/app/Main.jar");
+    <script src="https://cjrtnc.leaningtech.com/3.0/cj3loader.js"></script>
+    <script>
+        (async function() {
+            await cheerpjInit();
+            cheerpjCreateDisplay(900, 700, document.getElementById('applet'));
+            await cheerpjRunJar("/app/Main.jar");
+        })();
     </script>
 </body>
 </html>
