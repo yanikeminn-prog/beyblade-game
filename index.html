@@ -1,23 +1,63 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beyblade Turnuvası</title>
     <style>
-        body { margin:0; background:#1a1a1e; display:flex; justify-content:center; align-items:center; min-height:100vh; color:#ffc864; font-family:Arial; }
-        #applet { width:900px; height:700px; border:3px solid #ffc864; border-radius:8px; }
+        body {
+            margin: 0;
+            background: #1a1a1e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffc864;
+            font-family: Arial, sans-serif;
+        }
+        #status {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        #applet {
+            width: 900px;
+            height: 700px;
+            border: 3px solid #ffc864;
+            border-radius: 8px;
+            background: #000;
+            position: relative;
+        }
     </style>
+    <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
 </head>
 <body>
+    <div id="status">Oyun yükleniyor, lütfen bekleyin...</div>
     <div id="applet"></div>
-    <!-- 3.0 yerine güncel 3.1 veya 4.0 sürümünü kullanıyoruz -->
-    <script src="https://cjrtnc.leaningtech.com/3.1/cj3loader.js"></script>
+
     <script>
         (async function() {
-            // Eğer Main.jar Java 11 ile derlendiyse 11, Java 17 ise 17 yazın
-            await cheerpjInit({ version: 11 });
-            cheerpjCreateDisplay(900, 700, document.getElementById('applet'));
-            await cheerpjRunJar("/app/beyblade-game/Main.jar");
+            const statusEl = document.getElementById('status');
+            try {
+                // CheerpJ 4.x ortamını Java 17 desteğiyle başlat
+                // Main.jar Java 11 ise 11, Java 8 ise 8, Java 21 ise 21 olarak değiştirebilirsin.
+                await cheerpjInit({ version: 17 });
+                
+                // Ekran alanını oluştur
+                cheerpjCreateDisplay(900, 700, document.getElementById('applet'));
+                
+                statusEl.textContent = "Oyun başlatılıyor...";
+                
+                // JAR dosyasını çalıştır
+                await cheerpjRunJar("/app/beyblade-game/Main.jar");
+                
+                statusEl.style.display = "none";
+            } catch (err) {
+                console.error(err);
+                statusEl.style.color = "#ff6b6b";
+                statusEl.textContent = "Hata oluştu: " + err.message;
+            }
         })();
     </script>
 </body>
