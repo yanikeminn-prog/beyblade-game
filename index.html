@@ -1,35 +1,22 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html>
 <head>
     <meta charset="UTF-8">
     <title>Beyblade Turnuvası</title>
     <style>
-        body {
-            margin: 0;
-            background: #1a1a1e;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            color: #ffc864;
-            font-family: Arial, sans-serif;
-        }
-        #applet {
-            width: 900px;
-            height: 700px;
-            border: 3px solid #ffc864;
-            border-radius: 8px;
-            position: relative;
-        }
+        body { margin:0; background:#1a1a1e; display:flex; justify-content:center; align-items:center; min-height:100vh; color:#ffc864; font-family:Arial; }
+        #applet { width:900px; height:700px; border:3px solid #ffc864; border-radius:8px; }
     </style>
 </head>
 <body>
     <div id="applet"></div>
-    <script src="https://cjrtnc.leaningtech.com/5.1/loader.js"></script>
-    <script type="module">
-        await cheerpjInit({ version: 17 });
-        cheerpjCreateDisplay(900, 700, document.getElementById('applet'));
-        await cheerpjRunJar("/app/beyblade-game/Main.jar");
+    <script src="https://cjrtnc.leaningtech.com/3.0/cj3loader.js"></script>
+    <script>
+        (async function() {
+            await cheerpjInit();
+            cheerpjCreateDisplay(900, 700, document.getElementById('applet'));
+            await cheerpjRunMain("Main", "/app/Main.jar");
+        })();
     </script>
 </body>
 </html>
