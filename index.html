@@ -10,10 +10,12 @@
 </head>
 <body>
     <div id="applet"></div>
-    <script src="https://cjrtnc.leaningtech.com/3.0/cj3loader.js"></script>
+    <!-- 3.0 yerine güncel 3.1 veya 4.0 sürümünü kullanıyoruz -->
+    <script src="https://cjrtnc.leaningtech.com/3.1/cj3loader.js"></script>
     <script>
         (async function() {
-            await cheerpjInit();
+            // Eğer Main.jar Java 11 ile derlendiyse 11, Java 17 ise 17 yazın
+            await cheerpjInit({ version: 11 });
             cheerpjCreateDisplay(900, 700, document.getElementById('applet'));
             await cheerpjRunJar("/app/beyblade-game/Main.jar");
         })();
